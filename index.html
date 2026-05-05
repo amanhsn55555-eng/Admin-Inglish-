@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --primary: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg);
+            direction: rtl;
+            padding: 20px;
+            color: red;
+        }
+        
+        .container { max-width: 1100px; margin: 0 auto; }
+        
+        h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem; }
+        
+        /* شريط علوي */
+        .top-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .top-bar select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        
+        .icon-btn.stats-btn {
+            background: #4f46e5;
+            color: red;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(79,70,229,0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(79,70,229,0); }
+        }
+        
+        .icon-btn:hover { transform: scale(1.1); }
+        
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: #ef4444;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        /* تبويبات */
+        .tabs {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 0;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: #e2e8f0;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 700;
+            border: none;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        
+        .tab.active { background: var(--primary); color: white; }
+        
+        /* المحتوى */
+        .content-area {
+            background: var(--card);
+            border-radius: 0 0 var(--radius) var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            min-height: 400px;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        
+        .panel { display: none; }
+        .panel.active { display: block; }
+        
+        /* عناصر */
+        .item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-right: 4px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        
+        .item-info { flex: 1; min-width: 200px; }
+        .item-info strong { display: block; font-size: 1.1rem; margin-bottom: 5px; }
+        .item-info small { color: #64748b; }
+        .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        
+        .media-thumb {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid var(--border);
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        
+        /* وسوم */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin: 2px;
+        }
+        .tag-img { background: #d1fae5; color: #065f46; }
+        .tag-vid { background: #fce7f3; color: #9d174d; }
+        .tag-aud { background: #fef3c7; color: #92400e; }
+        .tag-correct { background: #d1fae5; color: #065f46; }
+        
+        /* أزرار */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-add { background: var(--primary); color: white; padding: 10px 20px; }
+        .btn-edit { background: #f59e0b; color: white; }
+        .btn-del { background: var(--danger); color: white; }
+        .btn-save { background: var(--success); color: white; width: 100%; padding: 14px; font-size: 1.1rem; margin-top: 10px; }
+        .btn-cancel { background: #64748b; color: white; width: 100%; padding: 12px; margin-top: 5px; }
+        
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        /* مودال */
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        
+        .modal-content h3 { text-align: center; margin-bottom: 20px; font-size: 1.3rem; }
+        .modal-content label { display: block; font-weight: 700; margin: 12px 0 5px; font-size: 0.95rem; }
+        .modal-content input,
+        .modal-content textarea,
+        .modal-content select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-bottom: 5px;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        .modal-content textarea { resize: vertical; min-height: 60px; }
+        
+        .media-tabs {
+            display: flex;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        .media-tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            background: #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0) !important;
+            border: none !important;
+            box-shadow: inset 2px 2px 5px #ffffff, inset -2px -2px 5px #94a3b8, 3px 3px 8px rgba(0,0,0,0.1), -1px -1px 4px rgba(255,255,255,0.6) !important;
+            border-radius: 30px;
+        }
+        .media-tab.active { background: var(--primary); color: white; }
+        
+        .hidden { display: none !important; }
+        .empty-state { text-align: center; padding: 40px; color: #94a3b8; font-size: 1.1rem; }
+        
+        @media (max-width: 600px) {
+            .item { flex-direction: column; align-items: flex-start; }
+            .item-actions { width: 100%; justify-content: flex-end; }
+            .media-tabs { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1> admin</h1>
+    
+    <!-- شريط علوي -->
+    <div class="top-bar">
+        <select id="sectionSelect" onchange="loadAllContent()">
+            <option value="">📁 اختر القسم</option>
+            <option value="sec1">الحروف</option>
+            <option value="sec2">الأرقام</option>
+            <option value="sec3">التاريخ</option>
+            <option value="sec4">قواعد الحوارات</option>
+            <option value="sec5">الصيدلية</option>
+            <option value="sec6">طلب المساعدة</option>
+            <option value="sec7">السفر</option>
+            <option value="sec8">التسوق</option>
+            <option value="sec9">التواصل</option>
+            <option value="sec10">الرعاية الإلكترونية</option>
+        </select>
+  
+    </div>
+    
+    <!-- تبويبات -->
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('posts')"> المحتوى</button>
+        <button class="tab" onclick="switchTab('questions')">❓ الأسئلة</button>
+    </div>
+    
+    <!-- المحتوى -->
+    <div class="content-area">
+        <div id="panel-posts" class="panel active">
+            <div class="header-actions">
+                <strong id="postsCount"></strong>
+                <button class="btn btn-add" onclick="openPostForm()">➕ إضافة محتوى</button>
+            </div>
+            <div id="postsList"><div class="empty-state"> اختر القسم لعرض المحتوى</div></div>
+        </div>
+        
+        <div id="panel-questions" class="panel">
+            <div class="header-actions">
+                <strong id="questionsCount"></strong>
+                <button class="btn btn-add" onclick="openQuestionForm()">➕ إضافة سؤال</button>
+            </div>
+            <div id="questionsList"><div class="empty-state">📁 اختر القسم لعرض الأسئلة</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- مودال المنشور -->
+<div id="postModal" class="modal hidden">
+    <div class="modal-content">
+        <h3 id="postModalTitle">➕إضافة محتوى</h3>
+        
+        <label>الكلمة الأولى *</label>
+        <input type="text" id="pWord1" placeholder="Hello">
+        
+        <label>الكلمة الثانية </label>
+        <input type="text" id="pWord2" placeholder="World">
+        
+        <label>الترجمة *</label>
+        <input type="text" id="pTranslation" placeholder="مرحباً">
+        
+        <label>مثال</label>
+        <textarea id="pExample" rows="2" placeholder="Hello, how are you?"></textarea>
+        
+        <label>ترجمة المثال</label>
+        <textarea id="pExampleTranslation" rows="2" placeholder="مرحباً، كيف حالك؟"></textarea>
+        
+        <label>📎 نوع الوسائط</label>
+        <div class="media-tabs">
+            <button class="media-tab active" onclick="setPostMedia('none')">بدون</button>
+            <button class="media-tab" onclick="setPostMedia('image')">🖼️ صورة</button>
+            <button class="media-tab" onclick="setPostMedia('video')">🎬 يوتيوب</button>
+        </div>
+        
+        <div id="pMediaImage" class="hidden">
+            <label>رابط الصورة</label>
+            <input type="text" id="pImageUrl" placeholder="https://...">
+        </div>
+        <div id="pMediaVideo" class="hidden">
+            <label>رابط يوتيوب</label>
+            <input type="text" id="pVideoUrl" placeholder="https://youtube.com/watch?v=...">
+        </div>
+        
+        <button class="btn btn-save" onclick="savePost()">💾 حفظ</button>
+        <button class="btn btn-cancel" onclick="closePostModal()">❌ إلغاء</button>
+    </div>
+</div>
+
+<!-- مودال السؤال -->
+<div id="questionModal" class="modal hidden">
+    <div class="modal-content">
+        <h3 id="questionModalTitle">➕ إضافة سؤال</h3>
+        
+        <label>نوع السؤال</label>
+        <select id="qType" onchange="toggleQMedia()">
+            <option value="text">📝 كتابي</option>
+            <option value="audio">🎵 صوتي</option>
+            <option value="image">🖼️ صورة</option>
+            <option value="video">🎬 يوتيوب</option>
+        </select>
+        
+        <label>السؤال *</label>
+        <textarea id="qQuestion" rows="2" placeholder="اكتب السؤال..."></textarea>
+        
+        <div id="qMediaGroup" class="hidden">
+            <label id="qMediaLabel">الرابط</label>
+            <input type="text" id="qMediaUrl" placeholder="أدخل الرابط...">
+        </div>
+        
+        <label>✅ الإجابة الصحيحة *</label>
+        <input type="text" id="qOpt0" placeholder="الإجابة الصحيحة">
+        
+        <label>الخيار ٢ *</label>
+        <input type="text" id="qOpt1" placeholder="خيار خاطئ">
+        
+        <label>الخيار ٣ *</label>
+        <input type="text" id="qOpt2" placeholder="خيار خاطئ">
+        
+        <label>الخيار ٤ *</label>
+        <input type="text" id="qOpt3" placeholder="خيار خاطئ">
+        
+        <button class="btn btn-save" onclick="saveQuestion()">💾 حفظ</button>
+        <button class="btn btn-cancel" onclick="closeQuestionModal()">❌ إلغاء</button>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+const app = initializeApp({
+    apiKey: "AIzaSyDjyF_1GkKPR4O1CyhCvU2cRCIMfeCyYOw",
+    authDomain: "eng5-35f2a.firebaseapp.com",
+    projectId: "eng5-35f2a",
+    storageBucket: "eng5-35f2a.firebasestorage.app",
+    messagingSenderId: "721663141041",
+    appId: "1:721663141041:web:8a0737f2f7e29ff7832e90"
+});
+
+const db = getFirestore(app);
+
+let currentSection = '';
+let editPostId = null, editQuestionId = null;
+let postMediaType = 'none';
+
+// ========== تبديل التبويبات ==========
+window.switchTab = function(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    if (currentSection) name === 'posts' ? loadPosts() : loadQuestions();
+};
+
+// ========== تحميل الكل ==========
+window.loadAllContent = function() {
+    currentSection = document.getElementById('sectionSelect').value;
+    if (!currentSection) {
+        document.getElementById('postsList').innerHTML = '<div class="empty-state">📁 اختر القسم</div>';
+        document.getElementById('questionsList').innerHTML = '<div class="empty-state">📁 اختر القسم</div>';
+        return;
+    }
+    loadPosts();
+    loadQuestions();
+};
+
+// ========== المنشورات ==========
+window.loadPosts = async function() {
+    if (!currentSection) return;
+    const list = document.getElementById('postsList');
+    list.innerHTML = '<div style="text-align:center;padding:20px;">⏳ جاري التحميل...</div>';
+    
+    const snap = await getDocs(query(collection(db, 'sections', currentSection, 'posts'), orderBy('createdAt', 'desc')));
+    document.getElementById('postsCount').textContent = `📝 عدد المنشورات: ${snap.size}`;
+    
+    if (snap.empty) { list.innerHTML = '<div class="empty-state">📭 لا توجد منشورات</div>'; return; }
+    
+    list.innerHTML = '';
+    snap.forEach(docSnap => {
+        const p = docSnap.data();
+        const div = document.createElement('div');
+        div.className = 'item';
+        
+        let mediaHTML = '';
+        if (p.mediaType === 'image' && p.mediaUrl) mediaHTML = `<img class="media-thumb" src="${p.mediaUrl}" onclick="window.open('${p.mediaUrl}')"><br><span class="tag tag-img">🖼️ صورة</span>`;
+        if (p.mediaType === 'video' && p.mediaUrl) mediaHTML = `<span class="tag tag-vid">🎬 فيديو</span>`;
+        
+        div.innerHTML = `
+            <div class="item-info">
+                <strong>${esc(p.word1)} ${p.word2 ? '/ ' + esc(p.word2) : ''}</strong>
+                <div>📖 ${esc(p.translation)}</div>
+                ${p.example ? `<small>💬 ${esc(p.example)}</small><br>` : ''}
+                ${mediaHTML}
+            </div>
+            <div class="item-actions">
+                <button class="btn btn-edit">✏️</button>
+                <button class="btn btn-del">🗑️</button>
+            </div>`;
+        
+        div.querySelector('.btn-edit').onclick = () => editPost(docSnap.id);
+        div.querySelector('.btn-del').onclick = () => delPost(docSnap.id);
+        list.appendChild(div);
+    });
+};
+
+window.setPostMedia = function(type) {
+    postMediaType = type;
+    document.querySelectorAll('#postModal .media-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('pMediaImage').classList.toggle('hidden', type !== 'image');
+    document.getElementById('pMediaVideo').classList.toggle('hidden', type !== 'video');
+};
+
+window.openPostForm = function() {
+    if (!currentSection) return alert('⚠️ اختر القسم أولاً');
+    editPostId = null; postMediaType = 'none';
+    document.getElementById('postModalTitle').textContent = '➕ إضافة منشور';
+    ['pWord1','pWord2','pTranslation','pExample','pExampleTranslation','pImageUrl','pVideoUrl'].forEach(id => document.getElementById(id).value = '');
+    document.querySelectorAll('#postModal .media-tab').forEach((t,i) => { t.classList.toggle('active', i===0); });
+    document.getElementById('pMediaImage').classList.add('hidden');
+    document.getElementById('pMediaVideo').classList.add('hidden');
+    document.getElementById('postModal').classList.remove('hidden');
+};
+
+window.editPost = async function(id) {
+    const snap = await getDocs(collection(db, 'sections', currentSection, 'posts'));
+    snap.forEach(d => {
+        if (d.id === id) {
+            const p = d.data();
+            editPostId = id;
+            document.getElementById('postModalTitle').textContent = '✏️ تعديل منشور';
+            document.getElementById('pWord1').value = p.word1 || '';
+            document.getElementById('pWord2').value = p.word2 || '';
+            document.getElementById('pTranslation').value = p.translation || '';
+            document.getElementById('pExample').value = p.example || '';
+            document.getElementById('pExampleTranslation').value = p.exampleTranslation || '';
+            
+            postMediaType = p.mediaType || 'none';
+            document.querySelectorAll('#postModal .media-tab').forEach((t,i) => {
+                const types = ['none','image','video'];
+                t.classList.toggle('active', types[i] === postMediaType);
+            });
+            document.getElementById('pImageUrl').value = (p.mediaType === 'image' ? p.mediaUrl : '') || '';
+            document.getElementById('pVideoUrl').value = (p.mediaType === 'video' ? p.mediaUrl : '') || '';
+            document.getElementById('pMediaImage').classList.toggle('hidden', postMediaType !== 'image');
+            document.getElementById('pMediaVideo').classList.toggle('hidden', postMediaType !== 'video');
+            document.getElementById('postModal').classList.remove('hidden');
+        }
+    });
+};
+
+window.savePost = async function() {
+    const w1 = document.getElementById('pWord1').value.trim();
+    const trans = document.getElementById('pTranslation').value.trim();
+    if (!w1 || !trans) return alert('⚠️ املأ الكلمة والترجمة');
+    
+    const data = {
+        word1: w1,
+        word2: document.getElementById('pWord2').value.trim(),
+        translation: trans,
+        example: document.getElementById('pExample').value.trim(),
+        exampleTranslation: document.getElementById('pExampleTranslation').value.trim(),
+        mediaType: postMediaType,
+        updatedAt: new Date()
+    };
+    
+    if (postMediaType === 'image') data.mediaUrl = document.getElementById('pImageUrl').value.trim();
+    if (postMediaType === 'video') data.mediaUrl = document.getElementById('pVideoUrl').value.trim();
+    
+    if (editPostId) await updateDoc(doc(db, 'sections', currentSection, 'posts', editPostId), data);
+    else { data.createdAt = new Date(); await setDoc(doc(collection(db, 'sections', currentSection, 'posts')), data); }
+    closePostModal(); loadPosts();
+};
+
+window.delPost = async function(id) {
+    if (!confirm('⚠️ حذف المنشور؟')) return;
+    await deleteDoc(doc(db, 'sections', currentSection, 'posts', id));
+    loadPosts();
+};
+
+window.closePostModal = function() { document.getElementById('postModal').classList.add('hidden'); };
+
+// ========== الأسئلة ==========
+window.loadQuestions = async function() {
+    if (!currentSection) return;
+    const list = document.getElementById('questionsList');
+    list.innerHTML = '<div style="text-align:center;padding:20px;">⏳ جاري التحميل...</div>';
+    
+    const snap = await getDocs(query(collection(db, 'sections', currentSection, 'questions'), orderBy('createdAt', 'desc')));
+    document.getElementById('questionsCount').textContent = `❓ عدد الأسئلة: ${snap.size}`;
+    
+    if (snap.empty) { list.innerHTML = '<div class="empty-state">📭 لا توجد أسئلة</div>'; return; }
+    
+    const typeNames = { text: '📝', audio: '🎵', image: '🖼️', video: '🎬' };
+    const typeTags = { text: '', audio: 'tag-aud', image: 'tag-img', video: 'tag-vid' };
+    
+    list.innerHTML = '';
+    snap.forEach(docSnap => {
+        const q = docSnap.data();
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+            <div class="item-info">
+                <strong>${typeNames[q.type||'text']||'📝'} ${esc(q.question)}</strong>
+                ${q.type && q.type !== 'text' && q.mediaUrl ? `<span class="tag ${typeTags[q.type]||''}">${typeNames[q.type]} وسائط</span><br>` : ''}
+                <span class="tag tag-correct">✅ ${esc(q.options?.[0])}</span>
+                <small style="display:block;margin-top:5px;">${q.options?.slice(1).map((o,i) => `${i+2}. ${esc(o)}`).join(' | ') || ''}</small>
+            </div>
+            <div class="item-actions">
+                <button class="btn btn-edit">✏️</button>
+                <button class="btn btn-del">🗑️</button>
+            </div>`;
+        
+        div.querySelector('.btn-edit').onclick = () => editQ(docSnap.id);
+        div.querySelector('.btn-del').onclick = () => delQ(docSnap.id);
+        list.appendChild(div);
+    });
+};
+
+window.toggleQMedia = function() {
+    const type = document.getElementById('qType').value;
+    const group = document.getElementById('qMediaGroup');
+    const label = document.getElementById('qMediaLabel');
+    if (type === 'text') { group.classList.add('hidden'); return; }
+    group.classList.remove('hidden');
+    label.textContent = { audio: '🎵 رابط الصوت', image: '🖼️ رابط الصورة', video: '🎬 رابط يوتيوب' }[type] || 'الرابط';
+};
+
+window.openQuestionForm = function() {
+    if (!currentSection) return alert('⚠️ اختر القسم أولاً');
+    editQuestionId = null;
+    document.getElementById('questionModalTitle').textContent = '➕ إضافة سؤال';
+    document.getElementById('qType').value = 'text';
+    ['qQuestion','qMediaUrl','qOpt0','qOpt1','qOpt2','qOpt3'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('qMediaGroup').classList.add('hidden');
+    document.getElementById('questionModal').classList.remove('hidden');
+};
+
+window.editQ = async function(id) {
+    const snap = await getDocs(collection(db, 'sections', currentSection, 'questions'));
+    snap.forEach(d => {
+        if (d.id === id) {
+            const q = d.data();
+            editQuestionId = id;
+            document.getElementById('questionModalTitle').textContent = '✏️ تعديل سؤال';
+            document.getElementById('qType').value = q.type || 'text';
+            document.getElementById('qQuestion').value = q.question || '';
+            document.getElementById('qMediaUrl').value = q.mediaUrl || '';
+            document.getElementById('qOpt0').value = q.options?.[0] || '';
+            document.getElementById('qOpt1').value = q.options?.[1] || '';
+            document.getElementById('qOpt2').value = q.options?.[2] || '';
+            document.getElementById('qOpt3').value = q.options?.[3] || '';
+            toggleQMedia();
+            document.getElementById('questionModal').classList.remove('hidden');
+        }
+    });
+};
+
+window.saveQuestion = async function() {
+    const type = document.getElementById('qType').value;
+    const question = document.getElementById('qQuestion').value.trim();
+    const opts = [
+        document.getElementById('qOpt0').value.trim(),
+        document.getElementById('qOpt1').value.trim(),
+        document.getElementById('qOpt2').value.trim(),
+        document.getElementById('qOpt3').value.trim()
+    ];
+    
+    if (!question || opts.some(o => !o)) return alert('⚠️ املأ جميع الحقول');
+    
+    const data = { type, question, options: opts, answer: 0, updatedAt: new Date() };
+    if (type !== 'text') data.mediaUrl = document.getElementById('qMediaUrl').value.trim();
+    
+    if (editQuestionId) await updateDoc(doc(db, 'sections', currentSection, 'questions', editQuestionId), data);
+    else { data.createdAt = new Date(); await setDoc(doc(collection(db, 'sections', currentSection, 'questions')), data); }
+    closeQuestionModal(); loadQuestions();
+};
+
+window.delQ = async function(id) {
+    if (!confirm('⚠️ حذف السؤال؟')) return;
+    await deleteDoc(doc(db, 'sections', currentSection, 'questions', id));
+    loadQuestions();
+};
+
+window.closeQuestionModal = function() { document.getElementById('questionModal').classList.add('hidden'); };
+
+// ========== دالة الإحصائيات المبسطة (فقط العداد) ==========
+
+
+// ========== مساعد ==========
+function esc(s) {
+    if (!s) return '';
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+}
+
+// إغلاق المودالات
+document.getElementById('postModal').addEventListener('click', function(e) { if (e.target === this) closePostModal(); });
+document.getElementById('questionModal').addEventListener('click', function(e) { if (e.target === this) closeQuestionModal(); });
+
+// تحميل أولي
+(async function() {
+    try {
+        const usersSnap = await getDocs(collection(db, 'users'));
+        document.getElementById('totalUsersBadge').textContent = usersSnap.size;
+    } catch(e) {
+        console.error('خطأ في التحميل الأولي:', e);
+    }
+})();
+
+console.log('✅ لوحة التحكم جاهزة');
+</script>
+</body>
+</html>
